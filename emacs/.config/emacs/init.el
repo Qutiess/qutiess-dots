@@ -369,3 +369,15 @@
         ("C->" . mc/mark-next-like-this)
         ("C-<" . mc/mark-previous-like-this)
         ("C-c C-<" . mc/mark-all-like-this)))
+
+(use-package elfeed
+  :ensure t
+  :bind ("C-c w" . elfeed-tree)
+  :init
+  (setq-default elfeed-search-filter "+unread")
+  (setq-default elfeed-tree-filter "+unread")
+  (load (expand-file-name "private-feeds.el" user-emacs-directory) t))
+
+(use-package dired
+  :ensure nil
+  :init (setq dired-dwim-target t))
