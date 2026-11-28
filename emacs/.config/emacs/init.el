@@ -381,3 +381,8 @@
 (use-package dired
   :ensure nil
   :init (setq dired-dwim-target t))
+
+(use-package slime
+  :ensure t
+  :init
+  (setq inferior-lisp-program "sbcl"))
