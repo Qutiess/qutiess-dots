@@ -386,3 +386,8 @@
   :ensure t
   :init
   (setq inferior-lisp-program "sbcl"))
+
+(use-package eshell
+  :ensure nil
+  :init
+  (setq eshell-history-append t))
