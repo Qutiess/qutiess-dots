@@ -115,8 +115,8 @@
 (use-package embark
   :ensure t
   :bind
-  (("C-c ." . embark-act)         ;; pick some comfortable binding
-   ("C-c ;" . embark-dwim)        ;; good alternative: M-.
+  (("C-." . embark-act)         ;; pick some comfortable binding
+   ("M-." . embark-dwim)        ;; good alternative: M-.
    ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
 
   :init
@@ -391,3 +391,8 @@
   :ensure t
   :init
   (setq inferior-lisp-program "sbcl"))
+
+(use-package avy
+  :ensure t
+  :bind (("C-;" . avy-goto-char)
+	 ("C-M-;" . avy-goto-char-timer)))
