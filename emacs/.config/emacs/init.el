@@ -145,6 +145,9 @@
                  nil
                  (window-parameters (mode-line-format . none)))))
 
+(use-package embark-consult
+  :ensure t)
+
 (use-package vertico
   :ensure t
   :init
