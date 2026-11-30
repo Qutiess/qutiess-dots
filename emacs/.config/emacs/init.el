@@ -353,7 +353,10 @@
 
 (use-package eshell
   :ensure nil
-  :config (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin"))
+  :init
+  (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin"))
+  (setq eshell-history-append t))
+
 
 (use-package eat
   :ensure t
@@ -389,8 +392,3 @@
   :ensure t
   :init
   (setq inferior-lisp-program "sbcl"))
-
-(use-package eshell
-  :ensure nil
-  :init
-  (setq eshell-history-append t))
