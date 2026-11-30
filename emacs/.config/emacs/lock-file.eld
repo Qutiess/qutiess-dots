@@ -62,6 +62,13 @@
 		:source "NonGNU ELPA" :id eat :type git :protocol
 		https :inherit t :depth treeless :ref
 		"c8d54d649872bfe7b2b9f49ae5c2addbf12d3b99"))
+ (elfeed :source "elpaca-menu-lock-file" :recipe
+	 (:package "elfeed" :fetcher github :repo
+		   "emacs-elfeed/elfeed" :files
+		   (:defaults "README.md") :source "MELPA" :id elfeed
+		   :type git :protocol https :inherit t :depth
+		   treeless :ref
+		   "d76d43699a1348077bada2c4a313f256f8b377c3"))
  (elpaca :source
    "elpaca-menu-lock-file" :recipe
    (:source "Init file" :package "elpaca" :id elpaca :repo
@@ -89,6 +96,13 @@
 		   :source "MELPA" :id embark :type git :protocol
 		   https :inherit t :depth treeless :ref
 		   "87e53827cf6659dcc4ac4e54be9af34aeca44f6e"))
+ (embark-consult :source "elpaca-menu-lock-file" :recipe
+		 (:package "embark-consult" :repo "oantolin/embark"
+			   :fetcher github :files
+			   ("embark-consult.el") :source "MELPA" :id
+			   embark-consult :type git :protocol https
+			   :inherit t :depth treeless :ref
+			   "87e53827cf6659dcc4ac4e54be9af34aeca44f6e"))
  (fontaine :source "elpaca-menu-lock-file" :recipe
 	   (:package "fontaine" :repo
 		     ("https://github.com/protesilaos/fontaine"
@@ -105,6 +119,19 @@
 		  llama :type git :protocol https :inherit t :depth
 		  treeless :ref
 		  "6850d0c91b629da14fdff2300c222289d1a0029a"))
+ (macrostep :source "elpaca-menu-lock-file" :recipe
+	    (:package "macrostep" :fetcher github :repo
+		      "emacsorphanage/macrostep" :files
+		      ("*.el" "*.el.in" "dir" "*.info" "*.texi"
+		       "*.texinfo" "doc/dir" "doc/*.info" "doc/*.texi"
+		       "doc/*.texinfo" "lisp/*.el" "docs/dir"
+		       "docs/*.info" "docs/*.texi" "docs/*.texinfo"
+		       (:exclude ".dir-locals.el" "test.el" "tests.el"
+				 "*-test.el" "*-tests.el" "LICENSE"
+				 "README*" "*-pkg.el"))
+		      :source "MELPA" :id macrostep :type git
+		      :protocol https :inherit t :depth treeless :ref
+		      "d0928626b4711dcf9f8f90439d23701118724199"))
  (magit :source "elpaca-menu-lock-file" :recipe
 	(:package "magit" :fetcher github :repo "magit/magit" :files
 		  ("lisp/magit*.el" "lisp/git-*.el" "docs/magit.texi"
@@ -179,6 +206,15 @@
 		      :source "MELPA" :id orderless :type git
 		      :protocol https :inherit t :depth treeless :ref
 		      "e271a8ec938929b726331236cf56d1c44571122e"))
+ (slime :source "elpaca-menu-lock-file" :recipe
+	(:package "slime" :fetcher github :repo "slime/slime" :files
+		  ("*.el" ("lib" "lib/hyperspec.el") "swank" "*.lisp"
+		   "*.asd" "doc/slime.texi" "doc/slime.info" "doc/dir"
+		   "ChangeLog" ("contrib" "contrib/*")
+		   (:exclude "contrib/test" "contrib/Makefile"))
+		  :source "MELPA" :id slime :type git :protocol https
+		  :inherit t :depth treeless :ref
+		  "77e704daee0931afcb137a525c7d011f97f22e0e"))
  (solarized-theme :source "elpaca-menu-lock-file" :recipe
 		  (:package "solarized-theme" :repo
 			    "bbatsov/solarized-emacs" :fetcher github
