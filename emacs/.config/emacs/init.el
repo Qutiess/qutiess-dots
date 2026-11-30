@@ -354,9 +354,8 @@
 (use-package eshell
   :ensure nil
   :init
-  (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin"))
+  (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin")
   (setq eshell-history-append t))
-
 
 (use-package eat
   :ensure t
