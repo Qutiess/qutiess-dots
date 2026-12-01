@@ -5,8 +5,8 @@
 (setq gc-cons-threshold most-positive-fixnum)
 ;; Lower threshold back to 8 MiB (default is 800kB)
 (add-hook 'emacs-startup-hook
-(lambda ()
-  (setq gc-cons-threshold (expt 2 23))))			
+	  (lambda ()
+	    (setq gc-cons-threshold (expt 2 23))))			
 
 (defvar elpaca-installer-version 0.12)
 (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
@@ -70,13 +70,28 @@
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode)
 
- ;; Enables appointment notifications
+;; Enables appointment notifications
 (appt-activate t)
 (setq diary-file "~/org/diary.org")
 (setq org-agenda-files '("~/org/todo.org"))
 (setq calendar-date-style 'iso)
 
 (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin")
+
+(let* ((state-home (or (getenv "XDG_STATE_HOME")
+	               (expand-file-name "~/.local/share/state")))
+       (backup-dir (expand-file-name "emacs/backups/" state-home)))
+  
+  (dolist (dir (list backup-dir))
+    (unless (file-directory-p dir)
+      (make-directory dir t)
+      (set-file-modes dir #o700)))
+  
+  (setq backup-directory-alist `(("." . ,backup-dir))
+        make-backup-files t
+        backup-by-copying t
+        version-control t
+        delete-old-versions t))
 
 (use-package solarized-theme
   :ensure t
