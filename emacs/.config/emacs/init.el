@@ -383,7 +383,8 @@
 
 (use-package eat
   :ensure t
-  :hook ((eshell-mode . eat-eshell-mode)))
+  :hook ((eshell-mode . eat-eshell-mode))
+  :init (setq eat-kill-buffer-on-exit t))
 
 (use-package magit
   :ensure t)
