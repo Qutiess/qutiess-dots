@@ -423,8 +423,8 @@
 	 ("C-M-;" . avy-goto-char-timer)))
 
 (use-package org
-  :ensure (:wait t)
-  :init
+  :ensure nil
+  :custom
   (setq org-agenda-files "~/org")
 
   (org-babel-do-load-languages
