@@ -423,7 +423,7 @@
 	 ("C-M-;" . avy-goto-char-timer)))
 
 (use-package org
-  :ensure nil
+  :ensure (:wait t)
   :init
   (setq org-agenda-files "~/org")
 
@@ -431,4 +431,4 @@
    'org-babel-load-languages
    '((python . t)
      (shell . t)
-     (elisp . t))))
+     (emacs-lisp . t))))
