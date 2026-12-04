@@ -425,6 +425,8 @@
 (use-package org
   :ensure nil
   :init
+  (setq org-agenda-files "~/org")
+
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((python . t)
