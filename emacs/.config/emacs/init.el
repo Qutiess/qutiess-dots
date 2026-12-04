@@ -421,3 +421,12 @@
   :ensure t
   :bind (("C-;" . avy-goto-char)
 	 ("C-M-;" . avy-goto-char-timer)))
+
+(use-package org
+  :ensure nil
+  :init
+  (org-babel-do-load-languages
+   'org-babel-load-languages
+   '((python . t)
+     (shell . t)
+     (elisp . t))))
