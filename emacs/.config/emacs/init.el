@@ -409,7 +409,10 @@
 
 (use-package dired
   :ensure nil
-  :init (setq dired-dwim-target t))
+  :init
+  (setq dired-dwim-target t)
+  (setq dired-listing-switches "-alh"))
+
 
 (use-package slime
   :ensure t
@@ -439,8 +442,4 @@
    '((python . t)
      (shell . t)
      (emacs-lisp . t))))
-
-(use-package dired
-  :ensure nil
-  :config
-  (setq dired-listing-switches "-alh"))
+ 
