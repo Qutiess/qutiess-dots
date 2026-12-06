@@ -423,9 +423,9 @@
 
 (use-package org
   :ensure nil
-  :custom
+  :init
   (setq org-agenda-files '("~/org"))
-  (setq org-refile-targets '((org-agenda-files :maxlevel . 2)))
+  (setq org-refile-targets '((org-agenda-files :maxlevel . 2))) 
   ;; Refile in a single go
   (setq org-outline-path-complete-in-steps nil)
   ;; Show full paths for refiling
@@ -433,6 +433,7 @@
   ;; Make org-refile move top level headings to anohter file
   (setq org-refile-use-outline-path 'file)
 
+  :custom
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((python . t)
