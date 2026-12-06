@@ -73,7 +73,6 @@
 ;; Enables appointment notifications
 (appt-activate t)
 (setq diary-file "~/org/diary.org")
-(setq org-agenda-files '("~/org/todo.org"))
 (setq calendar-date-style 'iso)
 
 (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin")
@@ -108,17 +107,17 @@
 	 ("C-c F" . fontaine-toggle-preset))
   :init
   (setq fontaine-presets '((regular
-     :default-family "Maple Mono NF"
-     :default-weight medium
-     :default-height 180)
-    (writing
-     :default-family "Lexend"
-     :default-weight medium
-     :default-height 180)
-    (editing
-     :default-family "Bitter"
-     :default-weight medium
-     :default-height 180)))
+			    :default-family "Maple Mono NF"
+			    :default-weight medium
+			    :default-height 180)
+			   (writing
+			    :default-family "Lexend"
+			    :default-weight medium
+			    :default-height 180)
+			   (editing
+			    :default-family "Bitter"
+			    :default-weight medium
+			    :default-height 180)))
   (fontaine-mode)
   (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular)))
 
@@ -137,14 +136,14 @@
   :init
   ;; Minimalist embark with no minibuffers
   (setq embark-indicators
-      '(embark-minimal-indicator  ; default is embark-mixed-indicator
-        embark-highlight-indicator
-        embark-isearch-highlight-indicator))
+	'(embark-minimal-indicator  ; default is embark-mixed-indicator
+          embark-highlight-indicator
+          embark-isearch-highlight-indicator))
   ;; No minibuffer display
   (setq embark-indicators
-      '(embark-minimal-indicator  ; default is embark-mixed-indicator
-        embark-highlight-indicator
-        embark-isearch-highlight-indicator))
+	'(embark-minimal-indicator  ; default is embark-mixed-indicator
+          embark-highlight-indicator
+          embark-isearch-highlight-indicator))
   ;; Optionally replace the key help with a completing-read interface
   (setq prefix-help-command #'embark-prefix-help-command)
 
@@ -188,10 +187,10 @@
   ;; (corfu-preselect 'prompt)      ;; Preselect the prompt
   ;; (corfu-on-exact-match 'insert) ;; Configure handling of exact matches
   (setq global-corfu-minibuffer
-      (lambda ()
-        (not (or (bound-and-true-p mct--active)
-                 (bound-and-true-p vertico--input)
-                 (eq (current-local-map) read-passwd-map)))))
+	(lambda ()
+          (not (or (bound-and-true-p mct--active)
+                   (bound-and-true-p vertico--input)
+                   (eq (current-local-map) read-passwd-map)))))
   ;; Enable Corfu only for certain modes. See also `global-corfu-modes'.
   ;; :hook ((prog-mode . corfu-mode)
   ;;        (shell-mode . corfu-mode)
@@ -233,7 +232,7 @@
   (minibuffer-prompt-properties
    '(read-only t cursor-intangible t face minibuffer-prompt))
 
-   ;; TAB cycle if there are only few candidates
+  ;; TAB cycle if there are only few candidates
   ;; (completion-cycle-threshold 3)
 
   ;; Enable indentation+completion using the TAB key.
@@ -362,7 +361,7 @@
   ;; Optionally make narrowing help available in the minibuffer.
   ;; You may want to use `embark-prefix-help-command' or which-key instead.
   ;; (keymap-set consult-narrow-map (concat consult-narrow-key " ?") #'consult-narrow-help)
-)
+  )
 
 (use-package consult-dir
   :ensure t
@@ -396,9 +395,9 @@
 (use-package multiple-cursors
   :ensure t
   :bind (("C-c m" . mc/edit-lines)
-        ("C->" . mc/mark-next-like-this)
-        ("C-<" . mc/mark-previous-like-this)
-        ("C-c C-<" . mc/mark-all-like-this)))
+         ("C->" . mc/mark-next-like-this)
+         ("C-<" . mc/mark-previous-like-this)
+         ("C-c C-<" . mc/mark-all-like-this)))
 
 (use-package elfeed
   :ensure t
@@ -425,10 +424,22 @@
 (use-package org
   :ensure nil
   :custom
-  (setq org-agenda-files "~/org")
+  (setq org-agenda-files '("~/org"))
+  (setq org-refile-targets '((org-agenda-files :maxlevel . 2)))
+  ;; Refile in a single go
+  (setq org-outline-path-complete-in-steps nil)
+  ;; Show full paths for refiling
+  (setq org-refile-use-outline-path t)
+  ;; Make org-refile move top level headings to anohter file
+  (setq org-refile-use-outline-path 'file)
 
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((python . t)
      (shell . t)
      (emacs-lisp . t))))
+
+(use-package dired
+  :ensure nil
+  :config
+  (setq dired-listing-switches "-alh"))
