@@ -94,7 +94,7 @@
 
 (use-package solarized-theme
   :ensure t
-  :config (load-theme 'solarized-dark-high-contrast t))
+  :config (load-theme 'solarized-light-high-contrast t))
 
 (use-package olivetti
   :ensure t
