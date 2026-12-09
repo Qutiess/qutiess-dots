@@ -117,6 +117,10 @@
 			   (editing
 			    :default-family "Bitter"
 			    :default-weight medium
+			    :default-height 180)
+			   (atkynson
+			    :default-family "AtkynsonMono Nerd Font Mono"
+			    :default-weight medium
 			    :default-height 180)))
   (fontaine-mode)
   (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular)))
