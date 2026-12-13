@@ -51,7 +51,7 @@
   ;; Enable Elpaca support for use-package's :ensure keyword.
   (elpaca-use-package-mode))
 
-(setq elpaca-lock-file "lock-file.eld")
+(setq elpaca-lock-file (expand-file-name "lock-file.eld" user-emacs-directory))
 
 ;; Uncomment for systems which cannot create symlinks:
 ;; (elpaca-no-symlink-mode)
