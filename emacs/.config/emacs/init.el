@@ -71,9 +71,10 @@
 (global-display-line-numbers-mode)
 
 ;; Enables appointment notifications
-(appt-activate t)
 (setq diary-file "~/org/diary.org")
 (setq calendar-date-style 'iso)
+(appt-activate t)
+
 
 (add-to-list 'exec-path "/home/linuxbrew/.linuxbrew/bin")
 
