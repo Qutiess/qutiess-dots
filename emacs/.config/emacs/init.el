@@ -97,10 +97,11 @@
   :ensure t
   :config (load-theme 'solarized-light-high-contrast t))
 
-(use-package olivetti
+(use-package writeroom-mode
   :ensure t
-  :config (setq olivetti-body-width 50)
-  :hook (org-mode . olivetti-mode))
+  :bind (("C-c r" . writeroom-mode))
+  :init
+  (setq writeroom-width 0.65))
 
 (use-package fontaine
   :ensure t
