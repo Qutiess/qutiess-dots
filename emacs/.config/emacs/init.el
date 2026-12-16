@@ -484,3 +484,9 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
          ("m" . consult-ghostel-project)
          :map ghostel-semi-char-mode-map
          ("C-c h" . consult-ghostel-history)))
+
+(use-package mixed-pitch
+  :ensure t
+  :hook
+  ;; If you want it in all text modes:
+  (org-mode . mixed-pitch-mode))
