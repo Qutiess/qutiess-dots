@@ -105,6 +105,12 @@
 
 (use-package fontaine
   :ensure t
+  :hook
+  ;; Toggles mixed-pitch-mode upon changing fonts
+  (fontaine-set-preset . (lambda ()
+			   (when (equal mixed-pitch-mode t)
+			     (mixed-pitch-mode 0)
+			     (mixed-pitch-mode 1))))
   :bind (("C-c f" . fontaine-set-preset)
 	 ("C-c F" . fontaine-toggle-preset))
   :init
