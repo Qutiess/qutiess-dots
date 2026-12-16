@@ -108,22 +108,22 @@
   :bind (("C-c f" . fontaine-set-preset)
 	 ("C-c F" . fontaine-toggle-preset))
   :init
-  (setq fontaine-presets '((regular
-			    :default-family "Maple Mono NF"
-			    :default-weight medium
-			    :default-height 180)
-			   (writing
-			    :default-family "Lexend"
-			    :default-weight medium
-			    :default-height 180)
+  (setq fontaine-presets '((atkynson
+			    :default-family "Atkinson Hyperlegible Mono"
+			    :default-weight regular
+			    :default-height 180
+
+			    :variable-pitch-family "Atkinson Hyperlegible"
+			    :variable-pitch-weight regular
+			    :variable-pitch-height 180)
 			   (editing
-			    :default-family "Bitter"
-			    :default-weight medium
-			    :default-height 180)
-			   (atkynson
-			    :default-family "AtkynsonMono Nerd Font Mono"
-			    :default-weight medium
-			    :default-height 180)))
+			    :default-family "Atkinson Hyperlegible Mono"
+			    :default-weight regular
+			    :default-height 180
+
+			    :variable-pitch-family "Bitter"
+			    :variable-pitch-weight medium
+			    :variable-pitch-height 180)))
   (fontaine-mode)
   (fontaine-set-preset (or (fontaine-restore-latest-preset) 'regular)))
 
