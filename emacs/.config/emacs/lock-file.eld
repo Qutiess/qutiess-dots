@@ -65,9 +65,9 @@
 		  (:package "consult-ghostel" :fetcher github :repo
 			    "dakra/ghostel" :files
 			    ("extensions/consult-ghostel/consult-ghostel.el")
-			    :source "MELPA" :id consult-ghostel :type
-			    git :protocol https :inherit t :depth
-			    treeless :ref
+			    :source "elpaca-menu-lock-file" :id
+			    consult-ghostel :type git :protocol https
+			    :inherit t :depth treeless :ref
 			    "a17efbd177e2acaf293b42bd7faaeb36a85cd2c7"))
  (corfu :source "elpaca-menu-lock-file" :recipe
 	(:package "corfu" :repo "minad/corfu" :files
@@ -133,9 +133,9 @@
 		    :files
 		    (:defaults "etc" "src" "vendor" "build.zig"
 			       "build.zig.zon" "symbols.map")
-		    :source "MELPA" :id ghostel :type git :protocol
-		    https :inherit t :depth treeless :ref
-		    "a17efbd177e2acaf293b42bd7faaeb36a85cd2c7"))
+		    :source "elpaca-menu-lock-file" :id ghostel :type
+		    git :protocol https :inherit t :depth treeless
+		    :ref "a17efbd177e2acaf293b42bd7faaeb36a85cd2c7"))
  (llama :source "elpaca-menu-lock-file" :recipe
 	(:package "llama" :fetcher github :repo "tarsius/llama" :files
 		  ("llama.el" ".dir-locals.el") :source
@@ -189,6 +189,21 @@
 		       :type git :protocol https :inherit t :depth
 		       treeless :ref
 		       "381af583d2530796b9955ff2fe0cba3ad3119943"))
+ (mixed-pitch :source "elpaca-menu-lock-file" :recipe
+	      (:package "mixed-pitch" :fetcher gitlab :repo
+			"jabranham/mixed-pitch" :files
+			("*.el" "*.el.in" "dir" "*.info" "*.texi"
+			 "*.texinfo" "doc/dir" "doc/*.info"
+			 "doc/*.texi" "doc/*.texinfo" "lisp/*.el"
+			 "docs/dir" "docs/*.info" "docs/*.texi"
+			 "docs/*.texinfo"
+			 (:exclude ".dir-locals.el" "test.el"
+				   "tests.el" "*-test.el" "*-tests.el"
+				   "LICENSE" "README*" "*-pkg.el"))
+			:source "MELPA" :id mixed-pitch :type git
+			:protocol https :inherit t :depth treeless
+			:ref
+			"519e05f74825abf04b7d2e0e38ec040d013a125a"))
  (multiple-cursors :source "elpaca-menu-lock-file" :recipe
 		   (:package "multiple-cursors" :fetcher github :repo
 			     "magnars/multiple-cursors.el" :files
@@ -205,20 +220,6 @@
 			     multiple-cursors :type git :protocol
 			     https :inherit t :depth treeless :ref
 			     "6086e34e86cc9c305c693f440e648588335669c9"))
- (olivetti :source "elpaca-menu-lock-file" :recipe
-	   (:package "olivetti" :fetcher github :repo "rnkn/olivetti"
-		     :files
-		     ("*.el" "*.el.in" "dir" "*.info" "*.texi"
-		      "*.texinfo" "doc/dir" "doc/*.info" "doc/*.texi"
-		      "doc/*.texinfo" "lisp/*.el" "docs/dir"
-		      "docs/*.info" "docs/*.texi" "docs/*.texinfo"
-		      (:exclude ".dir-locals.el" "test.el" "tests.el"
-				"*-test.el" "*-tests.el" "LICENSE"
-				"README*" "*-pkg.el"))
-		     :source "elpaca-menu-lock-file" :id olivetti
-		     :type git :protocol https :inherit t :depth
-		     treeless :ref
-		     "d2ccae56b442d9c5b06dd2481057abbd7eb82551"))
  (orderless :source "elpaca-menu-lock-file" :recipe
 	    (:package "orderless" :repo "oantolin/orderless" :fetcher
 		      github :files
@@ -266,6 +267,24 @@
 		    :type git :protocol https :inherit t :depth
 		    treeless :ref
 		    "c60d80215d19b4b36c0ba49599b6815ed35f2ac1"))
+ (visual-fill-column :source "elpaca-menu-lock-file" :recipe
+		     (:package "visual-fill-column" :fetcher codeberg
+			       :repo "joostkremers/visual-fill-column"
+			       :files
+			       ("*.el" "*.el.in" "dir" "*.info"
+				"*.texi" "*.texinfo" "doc/dir"
+				"doc/*.info" "doc/*.texi"
+				"doc/*.texinfo" "lisp/*.el" "docs/dir"
+				"docs/*.info" "docs/*.texi"
+				"docs/*.texinfo"
+				(:exclude ".dir-locals.el" "test.el"
+					  "tests.el" "*-test.el"
+					  "*-tests.el" "LICENSE"
+					  "README*" "*-pkg.el"))
+			       :source "MELPA" :id visual-fill-column
+			       :type git :protocol https :inherit t
+			       :depth treeless :ref
+			       "e1be9a1545157d24454d950c0ac79553c540edb7"))
  (with-editor :source "elpaca-menu-lock-file"
    :recipe
    (:package "with-editor" :fetcher github :repo "magit/with-editor"
@@ -279,4 +298,20 @@
 			"*-pkg.el"))
 	     :source "elpaca-menu-lock-file" :id with-editor :type git
 	     :protocol https :inherit t :depth treeless :ref
-	     "254c54189e26ed9223a55cba8bbd08b51c4b83c0")))
+	     "254c54189e26ed9223a55cba8bbd08b51c4b83c0"))
+ (writeroom-mode :source "elpaca-menu-lock-file" :recipe
+		 (:package "writeroom-mode" :fetcher github :repo
+			   "joostkremers/writeroom-mode" :files
+			   ("*.el" "*.el.in" "dir" "*.info" "*.texi"
+			    "*.texinfo" "doc/dir" "doc/*.info"
+			    "doc/*.texi" "doc/*.texinfo" "lisp/*.el"
+			    "docs/dir" "docs/*.info" "docs/*.texi"
+			    "docs/*.texinfo"
+			    (:exclude ".dir-locals.el" "test.el"
+				      "tests.el" "*-test.el"
+				      "*-tests.el" "LICENSE" "README*"
+				      "*-pkg.el"))
+			   :source "MELPA" :id writeroom-mode :type
+			   git :protocol https :inherit t :depth
+			   treeless :ref
+			   "cca2b4b3cfcfea1919e1870519d79ed1a69aa5e2")))
