@@ -409,7 +409,7 @@
 (use-package org
   :ensure nil
   :init
-  (setq org-agenda-files org-directory)
+  (setq org-agenda-files (list org-directory))
   (setq org-refile-targets '((org-agenda-files :maxlevel . 2))) 
   ;; Refile in a single go
   (setq org-outline-path-complete-in-steps nil)
