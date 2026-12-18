@@ -70,8 +70,9 @@
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode)
 
+(setq org-directory (expand-file-name "~/Notes/org"))
 ;; Enables appointment notifications
-(setq diary-file "~/org/diary.org")
+(setq diary-file (expand-file-name "diary.org" org-directory))
 (setq calendar-date-style 'iso)
 (appt-activate t)
 
@@ -408,7 +409,7 @@
 (use-package org
   :ensure nil
   :init
-  (setq org-agenda-files '("~/org"))
+  (setq org-agenda-files org-directory)
   (setq org-refile-targets '((org-agenda-files :maxlevel . 2))) 
   ;; Refile in a single go
   (setq org-outline-path-complete-in-steps nil)
@@ -440,7 +441,7 @@
    ("C-c n b" . denote-backlinks)
    ("C-c n d" . denote-dired))
   :config
-  (setq denote-directory (expand-file-name "~/org/denote"))
+  (setq denote-directory (expand-file-name "~/Notes/denote"))
 
   ;; Automatically rename Denote buffers when opening them so that
   ;; instead of their long file name they have, for example, a literal
