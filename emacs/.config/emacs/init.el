@@ -383,7 +383,6 @@
 
 (use-package elfeed
   :ensure t
-  :bind ("C-c w" . elfeed-tree)
   :init
   (setq-default elfeed-search-filter "+unread")
   (setq-default elfeed-tree-filter "+unread")
