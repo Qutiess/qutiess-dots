@@ -444,12 +444,15 @@
    (dired-mode . denote-dired-mode))
   :bind
   (("C-c n n" . denote)
+   ("C-c n N" . denote-type)
    ("C-c n r" . denote-rename-file)
    ("C-c n l" . denote-link)
    ("C-c n b" . denote-backlinks)
    ("C-c n d" . denote-dired))
   :config
+  (setq denote-file-type "text")
   (setq denote-directory (expand-file-name "~/Notes/denote"))
+  
 
   ;; Automatically rename Denote buffers when opening them so that
   ;; instead of their long file name they have, for example, a literal
