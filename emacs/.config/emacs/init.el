@@ -428,7 +428,7 @@
   :ensure t
   :hook
   ;; If you want it in all text modes:
-  (org-mode . mixed-pitch-mode))
+  (text-mode . mixed-pitch-mode))
 
 (use-package denote
   :ensure t
