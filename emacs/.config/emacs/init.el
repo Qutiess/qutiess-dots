@@ -432,7 +432,16 @@
 
 (use-package denote
   :ensure t
-  :hook (dired-mode . denote-dired-mode)
+  :hook
+   ;; If you use plain text files (.txt), then you want to make the
+   ;; Denote links clickable (Org mode and Markdown mode render links
+   ;; as buttons right away and provide commands to open them)
+   ((text-mode . denote-fontify-links-mode)
+   ;; Apply colours to Denote names in Dired.  This applies to all
+   ;; directories.  Check `denote-dired-directories' for the specific
+   ;; directories you may prefer instead.  Then, instead of
+   ;; `denote-dired-mode', use `denote-dired-mode-in-directories'.
+   (dired-mode . denote-dired-mode))
   :bind
   (("C-c n n" . denote)
    ("C-c n r" . denote-rename-file)
