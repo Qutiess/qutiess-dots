@@ -102,11 +102,12 @@
   :ensure t
   :config (load-theme 'solarized-light-high-contrast t))
 
-(use-package writeroom-mode
+(use-package olivetti
   :ensure t
-  :bind (("C-c r" . writeroom-mode))
-  :init
-  (setq writeroom-width 0.65))
+  :hook (text-mode . olivetti-mode)
+  :bind (("C-c r" . olivetti-mode))
+  :config
+  (setq olivetti-body-width 0.75))
 
 (use-package marginalia
   :ensure t
