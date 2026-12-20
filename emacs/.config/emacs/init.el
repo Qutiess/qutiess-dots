@@ -107,7 +107,7 @@
   :hook (text-mode . olivetti-mode)
   :bind (("C-c r" . olivetti-mode))
   :config
-  (setq olivetti-body-width 0.75))
+  (setq olivetti-body-width 0.65))
 
 (use-package marginalia
   :ensure t
