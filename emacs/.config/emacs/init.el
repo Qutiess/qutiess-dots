@@ -68,7 +68,8 @@
 (setq delete-by-moving-to-trash t)
 
 (setq display-line-numbers-type 'relative)
-(global-display-line-numbers-mode)
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
 
 (setq org-directory (expand-file-name "~/Notes/org"))
 ;; Enables appointment notifications
