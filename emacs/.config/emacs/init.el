@@ -411,7 +411,8 @@
   :ensure nil
   :init
   (setq org-agenda-files (list org-directory))
-  (setq org-refile-targets '((org-agenda-files :maxlevel . 2))) 
+  (setq org-archive-file (expand-file-name "archive/archive.org" org-directory))
+  (setq org-refile-targets '((org-agenda-files :maxlevel . 2) (org-archive-file :maxlevel . 1)))
   ;; Refile in a single go
   (setq org-outline-path-complete-in-steps nil)
   ;; Show full paths for refiling
