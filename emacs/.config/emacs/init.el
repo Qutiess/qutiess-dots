@@ -71,7 +71,7 @@
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
 
-(setq org-directory (expand-file-name "~/Notes/org"))
+(setq org-directory (expand-file-name "~/org"))
 ;; Enables appointment notifications
 (setq diary-file (expand-file-name "diary.org" org-directory))
 (setq calendar-date-style 'iso)
