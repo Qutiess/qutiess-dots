@@ -409,7 +409,15 @@
 
 (use-package org
   :ensure nil
+  :bind (("C-c c" . org-capture))
   :init
+  (setq org-capture-misc-file (expand-file-name "misc.org" org-directory)
+	org-capture-templates
+	'(("b" "Bookmark" entry (file+heading org-capture-misc-file "Bookmarks") "** %^g")
+	  ("c" "Crosspaper" checkitem (file+olp+datetree org-capture-misc-file "Crosspaper") " [ ] %?\n")
+	  ("m" "Misc" entry (file org-capture-misc-file) "* ")))
+
+
   (setq org-agenda-files (list org-directory))
   (setq org-archive-file (expand-file-name "archive/archive.org" org-directory))
   (setq org-refile-targets '((org-agenda-files :maxlevel . 2) (org-archive-file :maxlevel . 1)))
