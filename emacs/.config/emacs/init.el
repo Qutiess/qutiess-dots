@@ -411,7 +411,7 @@
   :ensure nil
   :bind (("C-c c" . org-capture))
   :init
-  (setq org-capture-misc-file (expand-file-name "misc.org" org-directory)
+  (setq org-capture-misc-file (expand-file-name "notes.org" org-directory)
 	org-capture-templates
 	'(("b" "Bookmark" entry (file+heading org-capture-misc-file "Bookmarks") "** %^g")
 	  ("c" "Crosspaper" checkitem (file+olp+datetree org-capture-misc-file "Crosspaper") " [ ] %?\n")
