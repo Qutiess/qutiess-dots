@@ -414,7 +414,7 @@
 	org-capture-templates
 	'(("b" "Bookmark" entry (file+heading org-capture-misc-file "Bookmarks") "** %^g")
 	  ("c" "Crosspaper" checkitem (file+olp+datetree org-capture-misc-file "Crosspaper") " [ ] %?\n")
-	  ("m" "Misc" entry (file org-capture-misc-file) "* ")))
+	  ("m" "Misc" entry (file org-capture-misc-file) "* %?")))
 
 
   (setq org-agenda-files (list org-directory))
