@@ -412,7 +412,7 @@
   :init
   (setq org-capture-misc-file (expand-file-name "notes.org" org-directory)
 	org-capture-templates
-	'(("b" "Bookmark" entry (file+heading org-capture-misc-file "Bookmarks") "** %^g")
+	'(("b" "Bookmark" entry (file+headline org-capture-misc-file "Bookmarks") "** %? %^g")
 	  ("c" "Crosspaper" checkitem (file+olp+datetree org-capture-misc-file "Crosspaper") " [ ] %?\n")
 	  ("m" "Misc" entry (file org-capture-misc-file) "* %?")))
 
